@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "RescueAI"
+version = "1.0.0"
+id = "artifacts/rescue-ai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18612
+
+[services.development]
+run = "pnpm --filter @workspace/rescue-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rescue-ai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/rescue-ai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18612"
+BASE_PATH = "/"
